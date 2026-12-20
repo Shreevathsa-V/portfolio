@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Shreevathsa V | Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #eef3f5; --surface: rgba(255,255,255,.88); --panel: #f1f6f7;
+      --text: #152832; --muted: #465e69; --line: #c9d8de;
+      --accent: #006b67; --accent-soft: #d9eeeb; --button: #006b67; --on-button: #fff;
+      --glow: #b9ddd9; --shadow: 0 24px 70px rgba(30,62,76,.14);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0c151d; --surface: rgba(22,36,46,.92); --panel: #1c303b;
+      --text: #edf5f7; --muted: #b1c5ce; --line: #344b57;
+      --accent: #71ded0; --accent-soft: #203e40; --button: #71ded0; --on-button: #102c2b;
+      --glow: #183b40; --shadow: 0 24px 70px rgba(0,0,0,.32);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; grid-template-columns: minmax(0, 1fr);
+      padding: clamp(20px, 5vw, 72px) 16px; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      background-image: radial-gradient(ellipse at 12% 12%, var(--glow), transparent 45%),
+        radial-gradient(ellipse at 90% 85%, var(--glow), transparent 38%);
+    }
+    body, .card, .panel, button, a, dialog, .chip { transition: background-color .25s, color .25s, border-color .25s, box-shadow .25s; }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    summary:focus-visible { outline-offset: -4px; }
+    svg { display: block; width: 20px; height: 20px; flex: none; }
+    .card {
+      width: min(100%, 680px); min-width: 0; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 28px; box-shadow: var(--shadow); overflow: hidden; backdrop-filter: blur(18px);
+    }
+    .cover {
+      height: clamp(112px, 19vw, 150px); position: relative; overflow: hidden;
+      background: linear-gradient(120deg, #12313c, #175b60 65%, #23857e);
+    }
+    .cover-art { width: 100%; height: 100%; position: absolute; inset: 0; opacity: .55; }
+    .theme-toggle {
+      position: absolute; top: 16px; right: 16px; display: grid; place-items: center;
+      width: 44px; height: 44px; border-radius: 14px; color: #fff;
+      border: 1px solid rgba(255,255,255,.4); background: #173c46;
+    }
+    .theme-toggle:focus-visible { outline-color: white; }
+    .sun, [data-theme="dark"] .moon { display: none; }
+    [data-theme="dark"] .sun { display: block; }
+    .content { position: relative; padding: 0 clamp(20px, 5vw, 42px) clamp(22px, 5vw, 40px); }
+    .avatar {
+      width: 96px; height: 96px; margin-top: -48px; position: relative; display: grid; place-items: center;
+      border: 5px solid var(--surface); border-radius: 25px; background: #164c50; color: #e2fffa;
+      box-shadow: 0 5px 14px rgba(0,0,0,.15); font-weight: 750; font-size: 29px; letter-spacing: -.07em; overflow: hidden;
+    }
+    .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .avatar img[hidden] { display: none; }
+    h1 { font-size: clamp(2rem, 6vw, 2.8rem); letter-spacing: -.055em; line-height: 1.12; margin: 16px 0 5px; }
+    .role { color: var(--accent); font-weight: 650; margin: 0; font-size: clamp(.96rem, 2.7vw, 1.12rem); }
+    .bio { margin: 18px 0 22px; color: var(--muted); max-width: 58ch; }
+    h2, .section-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 750; color: var(--muted); margin: 0 0 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .chip { font-size: .87rem; font-weight: 650; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; max-width: 100%; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 25px 0; }
+    .action {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px;
+      padding: 9px 15px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--panel); color: var(--text); text-decoration: none; font-weight: 650; font-size: .93rem;
+    }
+    .primary { background: var(--button); color: var(--on-button); border-color: var(--button); }
+    .action:hover, .theme-toggle:hover { filter: brightness(.94); }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+    .projects { display: grid; gap: 10px; }
+    .projects > h2 { margin: 0; }
+    summary { cursor: pointer; list-style: none; padding: 16px; display: flex; align-items: center; gap: 12px; border-radius: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    .project-icon { width: 36px; height: 36px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); border-radius: 10px; }
+    .summary-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .summary-text .section-label { display: block; margin: 0 0 2px; font-size: .66rem; }
+    .project-name { font-weight: 700; }
+    .chevron { color: var(--muted); transition: transform .2s; }
+    details[open] .chevron { transform: rotate(180deg); }
+    .project-body { padding: 0 16px 16px; overflow-wrap: anywhere; }
+    .metrics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+    .metric { padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: .82rem; font-weight: 700; color: var(--accent); }
+    .project-body ul { margin: 0 0 14px; padding-left: 21px; color: var(--muted); font-size: .93rem; }
+    .project-body li + li { margin-top: 8px; }
+    .repo-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
+    dialog { width: min(420px, calc(100% - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+    dialog::backdrop { background: rgba(5,16,23,.55); }
+    dialog h2 { font-size: 1.35rem; text-transform: none; letter-spacing: -.02em; color: var(--text); }
+    dialog p { color: var(--muted); overflow-wrap: anywhere; }
+    .dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toast { margin: 12px 0 0; color: var(--accent); font-weight: 650; min-height: 1.55em; font-size: .9rem; }
+    @media (max-width: 420px) {
+      .card { border-radius: 22px; }
+      .actions .action { flex: 1 1 auto; }
+      .avatar { width: 84px; height: 84px; margin-top: -42px; border-radius: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+  <script>
+    // Apply the saved preference before painting the page.
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem('profile-theme'); } catch (_) {}
+      const dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body>
+  <main class="card" aria-labelledby="profile-name">
+    <div class="cover">
+      <svg class="cover-art" viewBox="0 0 680 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#b1eee4" stroke-width=".6" opacity=".5"/></pattern>
+        </defs>
+        <path fill="url(#grid)" d="M0 0h680v150H0z"/>
+        <g fill="none" stroke="#9cf2df" stroke-width="1.2">
+          <ellipse cx="465" cy="90" rx="180" ry="50" transform="rotate(-17 465 90)"/>
+          <ellipse cx="465" cy="90" rx="150" ry="39" transform="rotate(-17 465 90)"/>
+          <ellipse cx="465" cy="90" rx="118" ry="28" transform="rotate(-17 465 90)"/>
+          <path d="M0 115h115l32-32h77l30-30h72"/>
+        </g>
+        <g fill="#b9ffeb"><circle cx="115" cy="115" r="3"/><circle cx="254" cy="53" r="3"/><circle cx="559" cy="44" r="4"/></g>
+      </svg>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </div>
+    <div class="content">
+      <!-- Place your profile photo beside index.html as avatar.jpeg. -->
+      <div class="avatar" aria-hidden="true">SV<img src="./avatar.jpeg" alt="" hidden onload="this.hidden = false" onerror="this.hidden = true"></div>
+      <h1 id="profile-name">Shreevathsa V</h1>
+      <p class="role">Software Engineer | C++ Systems &amp; Full-Stack Developer</p>
+      <p class="bio">Computer Science graduate focused on low-latency systems, backend architecture, and clean, high-performance code.</p>
+      <section aria-labelledby="skills-title">
+        <h2 id="skills-title">Technical skills</h2>
+        <ul class="chips"><li class="chip">C++20</li><li class="chip">Python</li><li class="chip">MERN</li><li class="chip">Linux &amp; Networking</li><li class="chip">Data Structures &amp; Algorithms</li></ul>
+      </section>
+      <nav class="actions" aria-label="Profile links and contact">
+        <a class="action" href="https://github.com/Shreevathsa-V" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="action" href="https://linkedin.com/in/shreevathsa-v" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <button class="action primary" id="contact" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg> Contact
+        </button>
+      </nav>
+      <section class="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Featured projects</h2>
+        <details class="panel" open>
+          <summary>
+            <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></span>
+            <span class="summary-text"><span class="project-name">C++20 Order Book &amp; High-Performance Market Data Engine</span></span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="project-body">
+            <div class="metrics"><span class="metric">~5.7M ops/sec</span><span class="metric">150 ns p50</span></div>
+            <ul>
+              <li>Designed and implemented modular C++20 software components for a limit order book and matching engine, supporting order placement, modification, cancellation, and price-time-priority execution.</li>
+              <li>Implemented efficient order indexing and price-level management using STL data structures, pointers, RAII, and explicit memory management.</li>
+              <li>Developed a TCP market data feed processor capable of handling fragmented TCP streams and decoding binary market data protocols using non-blocking Linux sockets and epoll.</li>
+              <li>Implemented automated test suites, structured event logging, and debugging workflows to validate order matching, cancellation, stream processing, and order book invariants.</li>
+              <li>Conducted performance profiling and benchmarking, achieving approximately 5.7 million operations/second throughput and 150 ns median (p50) processing latency.</li>
+            </ul>
+            <!-- Replace this href with the exact Order Book repository URL if needed. -->
+            <a class="repo-link" href="https://github.com/Shreevathsa-V/high-performance-market-data-engine" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </details>
+        <details class="panel">
+          <summary>
+            <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/><path d="m8 12 3 3 5-6"/></svg></span>
+            <span class="summary-text"><span class="project-name">PhishGuard — AI-Powered Threat Detection Application</span></span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="project-body">
+            <ul>
+              <li>Developed a Python-based classification pipeline using a 1D-CNN and Bidirectional GRU neural network architecture to detect potentially malicious messages.</li>
+              <li>Engineered a FastAPI backend and React.js frontend, integrating automated model inference and REST API workflows into an end-to-end application.</li>
+            </ul>
+            <!-- Replace this href with the exact PhishGuard repository URL if needed. -->
+            <a class="repo-link" href="https://github.com/Shreevathsa-V/phishguard" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <dialog id="contact-dialog" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p>vathsa3260@gmail.com</p>
+    <div class="dialog-actions">
+      <button class="action primary" id="copy-email" type="button">Copy email</button>
+      <a class="action" href="mailto:vathsa3260@gmail.com">Open email app</a>
+      <button class="action" id="close-dialog" type="button">Close</button>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </dialog>
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    // Keep keyboard activation consistent for the theme, project and copy controls.
+    document.querySelectorAll('#theme-toggle, .panel > summary, #copy-email').forEach(control => {
+      let spacePressed = false;
+      control.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        if (event.repeat) return;
+        if (event.key === 'Enter') control.click();
+        else spacePressed = true;
+      });
+      control.addEventListener('keyup', event => {
+        if (event.key !== ' ') return;
+        event.preventDefault();
+        if (spacePressed) control.click();
+        spacePressed = false;
+      });
+      control.addEventListener('blur', () => { spacePressed = false; });
+    });
+    function updateThemeLabel() {
+      themeToggle.setAttribute('aria-label', `Switch to ${root.dataset.theme === 'dark' ? 'light' : 'dark'} mode`);
+    }
+    updateThemeLabel();
+    themeToggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('profile-theme', root.dataset.theme); } catch (_) {}
+      updateThemeLabel();
+    });
+    const dialog = document.getElementById('contact-dialog');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function copyWithSelection(email) {
+      const previousFocus = document.activeElement;
+      const field = document.createElement('textarea');
+      field.value = email;
+      field.setAttribute('readonly', '');
+      field.setAttribute('aria-label', 'Email address for copying');
+      field.style.cssText = 'position:fixed;left:-9999px;top:0;font-size:16px';
+      dialog.appendChild(field);
+      let copied = false;
+      try {
+        field.focus({ preventScroll: true });
+        field.select();
+        field.setSelectionRange(0, field.value.length);
+        copied = document.execCommand('copy');
+      } catch (_) {
+        copied = false;
+      } finally {
+        field.remove();
+        if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
+      }
+      return copied;
+    }
+    async function copyEmail() {
+      const email = 'vathsa3260@gmail.com';
+      let copied = false;
+      // Local files may lack the Clipboard API. Try the selection fallback
+      // directly during the user gesture when running from file://.
+      if (location.protocol === 'file:' || !navigator.clipboard || !window.isSecureContext) {
+        copied = copyWithSelection(email);
+      } else {
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch (_) {
+          copied = copyWithSelection(email);
+        }
+      }
+      if (!dialog.open) return;
+      clearTimeout(toastTimer);
+      toast.textContent = copied ? 'Email copied to clipboard!' : 'Could not copy automatically. Select the email address to copy it.';
+      if (copied) toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+    }
+    document.getElementById('contact').addEventListener('click', () => {
+      dialog.showModal();
+      copyEmail();
+    });
+    document.getElementById('copy-email').addEventListener('click', copyEmail);
+    document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => { clearTimeout(toastTimer); toast.textContent = ''; });
+  </script>
+</body>
+</html>
